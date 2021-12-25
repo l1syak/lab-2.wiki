@@ -9,22 +9,54 @@
 Результат вычислений занёс в ответ.
 ### Код программы
 
-CMAIN:
-xor eax, eax
-mov ecx,5 
-mov eax,0 
-lea ebx, [x]
-comp: 
-mov dl, [ebx]
-cmp dl, 0
-jge next 
-inc eax 
-next:
-inc ebx
-loop comp 
-ret
-section .data
-x: DB 2, -3, 4, -5, 0
+`CMAIN:`
+
+
+`xor eax, eax`
+
+
+`mov ecx,5 `
+
+
+`mov eax,0 `
+
+
+`lea ebx, [x]`
+
+
+`comp: `
+
+
+`mov dl, [ebx]`
+
+
+`cmp dl, 0`
+
+
+`jge next `
+
+
+`inc eax `
+
+
+`next:`
+
+
+`inc ebx`
+
+
+`loop comp `
+
+
+`ret`
+
+
+`section .data`
+
+
+`x: DB 2, -3, 4, -5, 0`
+
+
 
 
 
@@ -54,65 +86,181 @@ x: DB 2, -3, 4, -5, 0
 Занёс программу в отладчик, проверив правильность вычислений, произведенных вручную на каждом шаге.
 ### Код программы
 CMAIN:
+
+
 mov ebp, esp; for correct debugging
+
+
 ;write your code here
+
+
 xor eax, eax
+
+
 lea esi,[x] 
+
+
 lea edi,[y] 
+
+
 mov ecx, 8 
+
+
 mov dl,[esi]
+
+
 mov al,8 
+
+
 next:
+
+
 cmp al,3
+
+
 jl ost2 
+
+
 mov ah,dl
+
+
 and ah,0x7 
+
+
 mov [edi],ah
+
+
 inc edi 
+
+
 shr dl,3 
+
+
 sub al,3 
+
+
 jmp cycle 
+
+
 ost2: ;здесь мы склеиваем 2 бита старого байта и 1 бит нового, удаляя последний бит нового байта 
-inc esi 
+
+
+inc esi
+
+ 
 cmp al,2
+
+
 jl ost1 
+
+
 mov ah,dl
+
+
 mov dl,[esi]
+
+
 and dl,0x1 
+
+
 shl dl,2 
+
+
 or ah,dl 
+
+
 mov [edi],ah 
+
+
 inc edi 
+
+
 mov dl,[esi] 
+
+
 shr dl,1
+
+
 mov al,7 
+
+
 jmp cycle 
+
+
 ost1: ;здесь мы склеиваем 1 бит старого байта и 2 бита нового, удаляя последние 2 бита нового байта 
+
+
 cmp al,1
+
+
 jl ost0 
+
+
 mov ah,dl
+
+
 mov dl,[esi]
+
+
 and dl,0x3 
+
+
 shl dl,1 
+
+
 or ah,dl 
+
+
 mov [edi],ah 
+
+
 inc edi 
+
+
 mov dl,[esi]
+
+
 shr dl,2 
+
+
 mov al,6 
+
+
 jmp cycle
+
+
 ost0: ;здесь мы переходим к новому байту, если не осталось бит в старом.
+
+
 mov dl,[esi]
+
+
 mov al,8 
+
+
 jmp next
+
+
 cycle:
+
+
 loop next
+
+
 ret
 
 
+
+
 section .data
+
+
 x: DB 0x6f, 0x46, 0xc1
+
+
 y: DB 0,0,0,0,0,0,0,0
+
+
 
 
 
@@ -143,50 +291,139 @@ y: DB 0,0,0,0,0,0,0,0
 Занёс результаты вычислений в отчёт.
 
 ### Код программы
-CMAIN:
+ CMAIN:
+
+
 mov ebp, esp ;for correct debugging
+
+
 xor eax, eax
+
+
+
 lea eax, [x] 
+
+
 add eax, 1 
+
+
 lea ebx, [x]
+
+
 add ebx, 6 
+
+
 top: 
+
+
 cmp eax, ebx
+
+
 jge exit 
+
+
 mov ecx, ebx 
+
+
 left:
+
+
 mov esi, ecx 
+
+
 sub esi, 1 
+
+
 mov dl, [esi]
+
+
 cmp [ecx],dl 
+
+
 jge leftnext
+
+
 mov dh,[ecx] 
+
+
 mov [esi], dh
+
+
 mov [ecx], dl
+
+
 leftnext:
+
+
 sub ecx, 1 
+
+
 cmp ecx, eax 
+
+
 jge left 
+
+
 add eax, 1 
+
+
 mov ecx, eax 
+
+
 right:
+
+
 mov esi, ecx
+
+
 sub esi, 1 
+
+
 mov dl, [esi]
+
+
 cmp [ecx],dl 
+
+
 jge rightnext 
+
+
 mov dh,[ecx] 
-mov [esi], dh
+
+
+ mov [esi], dh
+
+
 mov [ecx], dl
+
+
 rightnext:
+
+
 add ecx, 1 
+
+
 cmp ecx, ebx 
+
+
 jle right 
+
+
 sub ebx,1 
+
+
 jmp top 
+
+
 exit: 
+
+
 ret
+
+
 section .data
+
+
 x: db 10, 2,15 ,6 ,0 ,8 ,-6
 
 
