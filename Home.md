@@ -85,180 +85,180 @@
 Пусть ESI – регистр, хранящий адрес массива X, а EDI – регистр, что будет хранить значения распакованного массива.
 Занёс программу в отладчик, проверив правильность вычислений, произведенных вручную на каждом шаге.
 ### Код программы
-CMAIN:
+`CMAIN:`
 
 
-mov ebp, esp; for correct debugging
+`mov ebp, esp; for correct debugging`
 
 
-;write your code here
+`;write your code here`
 
 
-xor eax, eax
+`xor eax, eax`
 
 
-lea esi,[x] 
+`lea esi,[x] `
 
 
-lea edi,[y] 
+`lea edi,[y] `
 
 
-mov ecx, 8 
+`mov ecx, 8 `
 
 
-mov dl,[esi]
+`mov dl,[esi]`
 
 
-mov al,8 
+`mov al,8 `
 
 
-next:
+`next:`
 
 
-cmp al,3
+`cmp al,3`
 
 
-jl ost2 
+`jl ost2 `
 
 
-mov ah,dl
+`mov ah,dl`
 
 
-and ah,0x7 
+`and ah,0x7 `
 
 
-mov [edi],ah
+`mov [edi],ah`
 
 
-inc edi 
+`inc edi `
 
 
-shr dl,3 
+`shr dl,3 `
 
 
-sub al,3 
+`sub al,3 `
 
 
-jmp cycle 
+`jmp cycle `
 
 
-ost2: ;здесь мы склеиваем 2 бита старого байта и 1 бит нового, удаляя последний бит нового байта 
+`ost2: ;здесь мы склеиваем 2 бита старого байта и 1 бит нового, удаляя последний бит нового байта `
 
 
-inc esi
+`inc esi`
 
  
-cmp al,2
+`cmp al,2`
 
 
-jl ost1 
+`jl ost1 `
 
 
-mov ah,dl
+`mov ah,dl`
 
 
-mov dl,[esi]
+`mov dl,[esi]`
 
 
-and dl,0x1 
+`and dl,0x1 `
 
 
-shl dl,2 
+`shl dl,2 `
 
 
-or ah,dl 
+`or ah,dl `
 
 
-mov [edi],ah 
+`mov [edi],ah `
 
 
-inc edi 
+`inc edi `
 
 
-mov dl,[esi] 
+`mov dl,[esi] `
 
 
-shr dl,1
+`shr dl,1`
 
 
-mov al,7 
+`mov al,7 `
 
 
-jmp cycle 
+`jmp cycle `
 
 
-ost1: ;здесь мы склеиваем 1 бит старого байта и 2 бита нового, удаляя последние 2 бита нового байта 
+`ost1: ;здесь мы склеиваем 1 бит старого байта и 2 бита нового, удаляя последние 2 бита нового байта `
 
 
-cmp al,1
+`cmp al,1`
 
 
-jl ost0 
+`jl ost0 `
 
 
-mov ah,dl
+`mov ah,dl`
 
 
-mov dl,[esi]
+`mov dl,[esi]`
 
 
-and dl,0x3 
+`and dl,0x3 `
 
 
-shl dl,1 
+`shl dl,1 `
 
 
-or ah,dl 
+`or ah,dl `
 
 
-mov [edi],ah 
+`mov [edi],ah `
 
 
-inc edi 
+`inc edi `
 
 
-mov dl,[esi]
+`mov dl,[esi]`
 
 
-shr dl,2 
+`shr dl,2 `
 
 
-mov al,6 
+`mov al,6 `
 
 
-jmp cycle
+`jmp cycle`
 
 
-ost0: ;здесь мы переходим к новому байту, если не осталось бит в старом.
+`ost0: ;здесь мы переходим к новому байту, если не осталось бит в старом.`
 
 
-mov dl,[esi]
+`mov dl,[esi]`
 
 
-mov al,8 
+`mov al,8 `
 
 
-jmp next
+`jmp next`
 
 
-cycle:
+`cycle:`
 
 
-loop next
+`loop next`
 
 
-ret
+`ret`
 
 
 
 
-section .data
+`section .data`
 
 
-x: DB 0x6f, 0x46, 0xc1
+`x: DB 0x6f, 0x46, 0xc1`
 
 
-y: DB 0,0,0,0,0,0,0,0
+`y: DB 0,0,0,0,0,0,0,0`
 
 
 
@@ -291,140 +291,140 @@ y: DB 0,0,0,0,0,0,0,0
 Занёс результаты вычислений в отчёт.
 
 ### Код программы
- CMAIN:
+` CMAIN:`
 
 
-mov ebp, esp ;for correct debugging
+`mov ebp, esp ;for correct debugging`
 
 
-xor eax, eax
+`xor eax, eax`
 
 
 
-lea eax, [x] 
+`lea eax, [x] `
 
 
-add eax, 1 
+`add eax, 1 `
 
 
-lea ebx, [x]
+`lea ebx, [x]`
 
 
-add ebx, 6 
+`add ebx, 6 `
 
 
-top: 
+`top: `
 
 
-cmp eax, ebx
+`cmp eax, ebx`
 
 
-jge exit 
+`jge exit `
 
 
-mov ecx, ebx 
+`mov ecx, ebx `
 
 
-left:
+`left:`
 
 
-mov esi, ecx 
+`mov esi, ecx `
 
 
-sub esi, 1 
+`sub esi, 1 `
 
 
-mov dl, [esi]
+`mov dl, [esi]`
 
 
-cmp [ecx],dl 
+`cmp [ecx],dl `
 
 
-jge leftnext
+`jge leftnext`
 
 
-mov dh,[ecx] 
+`mov dh,[ecx] `
 
 
-mov [esi], dh
+`mov [esi], dh`
 
 
-mov [ecx], dl
+`mov [ecx], dl`
 
 
-leftnext:
+`leftnext:`
 
 
-sub ecx, 1 
+`sub ecx, 1 `
 
 
-cmp ecx, eax 
+`cmp ecx, eax `
 
 
-jge left 
+`jge left `
 
 
-add eax, 1 
+`add eax, 1 `
 
 
-mov ecx, eax 
+`mov ecx, eax `
 
 
-right:
+`right:`
 
 
-mov esi, ecx
+`mov esi, ecx`
 
 
-sub esi, 1 
+`sub esi, 1 `
 
 
-mov dl, [esi]
+`mov dl, [esi]`
 
 
-cmp [ecx],dl 
+`cmp [ecx],dl `
 
 
-jge rightnext 
+`jge rightnext `
 
 
-mov dh,[ecx] 
+`mov dh,[ecx] `
 
 
- mov [esi], dh
+ `mov [esi], dh`
 
 
-mov [ecx], dl
+`mov [ecx], dl`
 
 
-rightnext:
+`rightnext:`
 
 
-add ecx, 1 
+`add ecx, 1 `
 
 
-cmp ecx, ebx 
+`cmp ecx, ebx `
 
 
-jle right 
+`jle right `
 
 
-sub ebx,1 
+`sub ebx,1 `
 
 
-jmp top 
+`jmp top `
 
 
-exit: 
+`exit: `
 
 
-ret
+`ret`
 
 
-section .data
+`section .data`
 
 
-x: db 10, 2,15 ,6 ,0 ,8 ,-6
+`x: db 10, 2,15 ,6 ,0 ,8 ,-6`
 
 
 
